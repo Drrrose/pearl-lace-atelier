@@ -16,14 +16,14 @@ export function ProductCard({ product }: { product: LocalizedProduct }) {
       className="group block"
       aria-label={product.title}
     >
-      <div className="overflow-hidden bg-pearl">
+      <div className="relative aspect-[5/6] overflow-hidden bg-pearl">
         <img
           src={product.image}
           alt={product.title}
           loading="lazy"
           width={1008}
           height={1200}
-          className="h-full w-full object-cover img-veil transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+          className="absolute inset-0 h-full w-full object-cover img-veil transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
         />
       </div>
       <div className="mt-4 flex items-baseline justify-between gap-4">
