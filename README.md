@@ -1,6 +1,6 @@
 # Pearl & Lace Atelier
 
-i am planning to build a luxury e-commerce website/app for a premium handmade brand specializing in elegant beaded accessories, bridal and wedding supplies, and luxury lingerie. The brand should feel feminine, sophisticated, handcrafted, and exclusive, with a refined visual identity, premium product photography, elegant typography, soft neutral tones, pearl details, and a clean high-end shopping experience. Avoid generic “green” or overly colorful e-commerce styling; focus on luxury, elegance, craftsmanship, and timeless beauty.
+
 
 This project was built with [Lovable](https://lovable.dev).
 
