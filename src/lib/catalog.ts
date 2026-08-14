@@ -1,11 +1,20 @@
-import productMirror from "@/assets/engagement-mirror.jpg";
-import productFan from "@/assets/engagement-fan.jpg";
-import productShabka from "@/assets/engagement-shabka-tray.jpg";
-import productGeode from "@/assets/engagement-geode-tray.jpg";
-import productBouquet from "@/assets/beaded-bouquet.jpg";
-import productBag from "@/assets/beaded-bag.jpg";
-import productCraft from "@/assets/engagement-craft.jpg";
-import productHero from "@/assets/hero-editorial.jpg";
+import productMirrorRaw from "@/assets/engagement-mirror.jpg";
+import productFanRaw from "@/assets/engagement-fan.jpg";
+import productShabkaRaw from "@/assets/engagement-shabka-tray.jpg";
+import productGeodeRaw from "@/assets/engagement-geode-tray.jpg";
+import productBouquetRaw from "@/assets/beaded-bouquet.jpg";
+import productBagRaw from "@/assets/beaded-bag.jpg";
+import productCraftRaw from "@/assets/engagement-craft.jpg";
+import productHeroRaw from "@/assets/hero-editorial.jpg";
+
+const productMirror: string = productMirrorRaw.src;
+const productFan: string = productFanRaw.src;
+const productShabka: string = productShabkaRaw.src;
+const productGeode: string = productGeodeRaw.src;
+const productBouquet: string = productBouquetRaw.src;
+const productBag: string = productBagRaw.src;
+const productCraft: string = productCraftRaw.src;
+const productHero: string = productHeroRaw.src;
 
 export type Collection = "engagement" | "bouquets" | "bags" | "accessories" | "lingerie";
 

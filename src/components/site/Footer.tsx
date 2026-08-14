@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 
 export function Footer() {
   return (
@@ -17,22 +17,22 @@ export function Footer() {
           <p className="eyebrow">Explore</p>
           <ul className="mt-5 space-y-3 text-sm text-muted-foreground">
             <li>
-              <Link to="/shop" className="transition-colors hover:text-foreground">
+              <Link href="/shop" className="transition-colors hover:text-foreground">
                 All pieces
               </Link>
             </li>
             <li>
-              <Link to="/bridal" className="transition-colors hover:text-foreground">
+              <Link href="/bridal" className="transition-colors hover:text-foreground">
                 Engagement
               </Link>
             </li>
             <li>
-              <Link to="/lookbook" className="transition-colors hover:text-foreground">
+              <Link href="/lookbook" className="transition-colors hover:text-foreground">
                 Lookbook
               </Link>
             </li>
             <li>
-              <Link to="/atelier" className="transition-colors hover:text-foreground">
+              <Link href="/atelier" className="transition-colors hover:text-foreground">
                 The atelier
               </Link>
             </li>

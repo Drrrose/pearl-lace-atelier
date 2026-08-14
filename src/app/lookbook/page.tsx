@@ -1,34 +1,34 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import hero from "@/assets/hero-editorial.jpg";
-import lookBouquet from "@/assets/beaded-bouquet.jpg";
-import lookBag from "@/assets/beaded-bag.jpg";
-import lookMirror from "@/assets/engagement-mirror.jpg";
-import lookFan from "@/assets/engagement-fan.jpg";
-import lookGeode from "@/assets/engagement-geode-tray.jpg";
-import lookShabka from "@/assets/engagement-shabka-tray.jpg";
+import heroRaw from "@/assets/hero-editorial.jpg";
+import lookBouquetRaw from "@/assets/beaded-bouquet.jpg";
+import lookBagRaw from "@/assets/beaded-bag.jpg";
+import lookMirrorRaw from "@/assets/engagement-mirror.jpg";
+import lookFanRaw from "@/assets/engagement-fan.jpg";
+import lookGeodeRaw from "@/assets/engagement-geode-tray.jpg";
+import lookShabkaRaw from "@/assets/engagement-shabka-tray.jpg";
 
-export const Route = createFileRoute("/lookbook")({
-  head: () => ({
-    meta: [
-      { title: "Atelier Lookbook — Pearl & Lace Atelier" },
-      {
-        name: "description",
-        content:
-          "An editorial study in luxury beadwork: hand-beaded pearl bouquets (بوكيهات الورد), pearl handbags, Shabka ring trays, mirrors, and feather fans.",
-      },
-      { property: "og:title", content: "Atelier Lookbook — Pearl & Lace Atelier" },
-      {
-        property: "og:description",
-        content:
-          "An editorial study in high-end luxury beadwork, engagement supplies and silk heirlooms.",
-      },
-    ],
-  }),
-  component: LookbookPage,
-});
+const hero: string = heroRaw.src;
+const lookBouquet: string = lookBouquetRaw.src;
+const lookBag: string = lookBagRaw.src;
+const lookMirror: string = lookMirrorRaw.src;
+const lookFan: string = lookFanRaw.src;
+const lookGeode: string = lookGeodeRaw.src;
+const lookShabka: string = lookShabkaRaw.src;
 
-function LookbookPage() {
+export const metadata: Metadata = {
+  title: "Atelier Lookbook",
+  description:
+    "An editorial study in luxury beadwork: hand-beaded pearl bouquets (بوكيهات الورد), pearl handbags, Shabka ring trays, mirrors, and feather fans.",
+  openGraph: {
+    title: "Atelier Lookbook — Pearl & Lace Atelier",
+    description:
+      "An editorial study in high-end luxury beadwork, engagement supplies and silk heirlooms.",
+  },
+};
+
+export default function LookbookPage() {
   return (
     <div className="mx-auto max-w-[1500px] px-3 pt-14 sm:px-6">
       <header className="mx-auto max-w-2xl px-2 text-center">
@@ -124,7 +124,7 @@ function LookbookPage() {
       </div>
 
       <div className="mt-24 text-center">
-        <Link to="/shop" className="eyebrow hover:text-foreground">
+        <Link href="/shop" className="eyebrow hover:text-foreground">
           Shop all atelier collections
         </Link>
       </div>

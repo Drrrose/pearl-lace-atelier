@@ -1,37 +1,37 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import { collections, productsByCollection, type Collection } from "@/lib/catalog";
 
-export const Route = createFileRoute("/collections/$collection")({
-  loader: ({ params }) => {
-    const key = params.collection as Collection;
-    if (!collections[key]) throw notFound();
-    return { key, meta: collections[key], items: productsByCollection(key) };
-  },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [
-          { title: "Collection unavailable — Pearl & Lace Atelier" },
-          { name: "robots", content: "noindex" },
-        ],
-      };
-    }
-    return {
-      meta: [
-        { title: `${loaderData.meta.title} — Pearl & Lace Atelier` },
-        { name: "description", content: loaderData.meta.description },
-        { property: "og:title", content: `${loaderData.meta.title} — Pearl & Lace Atelier` },
-        { property: "og:description", content: loaderData.meta.description },
-      ],
-    };
-  },
-  component: CollectionPage,
-});
+export const dynamicParams = false;
 
-function CollectionPage() {
-  const { meta, items } = Route.useLoaderData();
+type Params = { collection: string };
+
+export function generateStaticParams() {
+  return Object.keys(collections).map((collection) => ({ collection }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const { collection } = await params;
+  const meta = collections[collection as Collection];
+  if (!meta) {
+    return { title: "Collection unavailable", robots: { index: false } };
+  }
+  return {
+    title: meta.title,
+    description: meta.description,
+    openGraph: { title: `${meta.title} — Pearl & Lace Atelier`, description: meta.description },
+  };
+}
+
+export default async function CollectionPage({ params }: { params: Promise<Params> }) {
+  const { collection } = await params;
+  const key = collection as Collection;
+  const meta = collections[key];
+  if (!meta) notFound();
+  const items = productsByCollection(key);
 
   return (
     <div>
@@ -56,7 +56,7 @@ function CollectionPage() {
         </div>
 
         <div className="mt-24 text-center">
-          <Link to="/shop" className="eyebrow hover:text-foreground">
+          <Link href="/shop" className="eyebrow hover:text-foreground">
             View every piece
           </Link>
         </div>

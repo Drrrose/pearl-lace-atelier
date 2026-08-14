@@ -1,15 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 
 import { formatPrice, type Product } from "@/lib/catalog";
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link
-      to="/shop/$handle"
-      params={{ handle: product.handle }}
-      className="group block"
-      aria-label={product.title}
-    >
+    <Link href={`/shop/${product.handle}`} className="group block" aria-label={product.title}>
       <div className="overflow-hidden bg-pearl">
         <img
           src={product.image}

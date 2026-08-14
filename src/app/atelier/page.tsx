@@ -1,28 +1,24 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import type { Metadata } from "next";
+import Link from "next/link";
 
-import atelierHands from "@/assets/engagement-craft.jpg";
-import craft from "@/assets/engagement-mirror.jpg";
-import bridalDetail from "@/assets/engagement-shabka-tray.jpg";
+import atelierHandsRaw from "@/assets/engagement-craft.jpg";
+import craftRaw from "@/assets/engagement-mirror.jpg";
+import bridalDetailRaw from "@/assets/engagement-shabka-tray.jpg";
 
-export const Route = createFileRoute("/atelier")({
-  head: () => ({
-    meta: [
-      { title: "The Engagement Atelier — Pearl & Lace Atelier" },
-      {
-        name: "description",
-        content:
-          "Inside our engagement atelier: freshwater pearls set on gold filigree, custom mirror plate calligraphy, ostrich feather arrangement & bespoke Shabka trays.",
-      },
-      { property: "og:title", content: "The Engagement Atelier — Pearl & Lace Atelier" },
-      {
-        property: "og:description",
-        content:
-          "Inside our bespoke engagement atelier of pearl hand mirrors, Shabka trays and feather fans.",
-      },
-    ],
-  }),
-  component: AtelierPage,
-});
+const atelierHands: string = atelierHandsRaw.src;
+const craft: string = craftRaw.src;
+const bridalDetail: string = bridalDetailRaw.src;
+
+export const metadata: Metadata = {
+  title: "The Engagement Atelier",
+  description:
+    "Inside our engagement atelier: freshwater pearls set on gold filigree, custom mirror plate calligraphy, ostrich feather arrangement & bespoke Shabka trays.",
+  openGraph: {
+    title: "The Engagement Atelier — Pearl & Lace Atelier",
+    description:
+      "Inside our bespoke engagement atelier of pearl hand mirrors, Shabka trays and feather fans.",
+  },
+};
 
 const steps = [
   {
@@ -42,7 +38,7 @@ const steps = [
   },
 ];
 
-function AtelierPage() {
+export default function AtelierPage() {
   return (
     <div>
       <section className="relative h-[74vh] min-h-[460px] w-full overflow-hidden">
@@ -107,7 +103,7 @@ function AtelierPage() {
           bespoke mirror tray sizes.
         </p>
         <Link
-          to="/shop"
+          href="/shop"
           className="mt-10 inline-block bg-primary px-10 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-primary-foreground transition-opacity hover:opacity-90 shadow-md"
         >
           Explore engagement collection

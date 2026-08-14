@@ -1,40 +1,13 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { useState } from "react";
 
 import { ProductCard } from "@/components/site/ProductCard";
-import { formatPrice, getProduct, products } from "@/lib/catalog";
+import { formatPrice, products, type Product } from "@/lib/catalog";
 import { useCart } from "@/stores/cartStore";
 
-export const Route = createFileRoute("/shop/$handle")({
-  loader: ({ params }) => {
-    const product = getProduct(params.handle);
-    if (!product) throw notFound();
-    return { product };
-  },
-  head: ({ loaderData }) => {
-    if (!loaderData) {
-      return {
-        meta: [
-          { title: "Piece unavailable — Pearl & Lace Atelier" },
-          { name: "robots", content: "noindex" },
-        ],
-      };
-    }
-    const { product } = loaderData;
-    return {
-      meta: [
-        { title: `${product.title} — Pearl & Lace Atelier` },
-        { name: "description", content: product.tagline },
-        { property: "og:title", content: `${product.title} — Pearl & Lace Atelier` },
-        { property: "og:description", content: product.tagline },
-      ],
-    };
-  },
-  component: ProductPage,
-});
-
-function ProductPage() {
-  const { product } = Route.useLoaderData();
+export function ProductDetail({ product }: { product: Product }) {
   const add = useCart((s) => s.add);
   const [active, setActive] = useState(0);
 
@@ -76,7 +49,7 @@ function ProductPage() {
         </div>
 
         <div className="lg:pt-10">
-          <Link to="/shop" className="eyebrow hover:text-foreground">
+          <Link href="/shop" className="eyebrow hover:text-foreground">
             ← All pieces
           </Link>
           <h1 className="mt-6 text-4xl leading-[1.1] sm:text-5xl">{product.title}</h1>

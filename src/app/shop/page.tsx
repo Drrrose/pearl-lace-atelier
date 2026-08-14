@@ -1,28 +1,20 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import { collections, products } from "@/lib/catalog";
 
-export const Route = createFileRoute("/shop/")({
-  head: () => ({
-    meta: [
-      { title: "Shop All — Pearl & Lace Atelier" },
-      {
-        name: "description",
-        content:
-          "Hand-beaded accessories, bridal veils and combs, and silk lingerie — made slowly in our atelier in limited numbers.",
-      },
-      { property: "og:title", content: "Shop All — Pearl & Lace Atelier" },
-      {
-        property: "og:description",
-        content: "Hand-beaded accessories, bridal heirlooms and silk lingerie, made to order.",
-      },
-    ],
-  }),
-  component: ShopPage,
-});
+export const metadata: Metadata = {
+  title: "Shop All",
+  description:
+    "Hand-beaded accessories, bridal veils and combs, and silk lingerie — made slowly in our atelier in limited numbers.",
+  openGraph: {
+    title: "Shop All — Pearl & Lace Atelier",
+    description: "Hand-beaded accessories, bridal heirlooms and silk lingerie, made to order.",
+  },
+};
 
-function ShopPage() {
+export default function ShopPage() {
   return (
     <div className="mx-auto max-w-[1400px] px-5 pt-16 sm:px-8">
       <div className="rise-in max-w-2xl">
@@ -36,12 +28,7 @@ function ShopPage() {
 
       <div className="mt-14 grid gap-3 md:grid-cols-3">
         {(Object.keys(collections) as Array<keyof typeof collections>).map((key) => (
-          <Link
-            key={key}
-            to="/collections/$collection"
-            params={{ collection: key }}
-            className="group relative overflow-hidden"
-          >
+          <Link key={key} href={`/collections/${key}`} className="group relative overflow-hidden">
             <img
               src={collections[key].image}
               alt={collections[key].title}

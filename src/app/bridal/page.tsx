@@ -1,36 +1,29 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import type { Metadata } from "next";
+import Link from "next/link";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import { productsByCollection } from "@/lib/catalog";
-import campaign from "@/assets/engagement-shabka-tray.jpg";
-import look2 from "@/assets/engagement-fan.jpg";
-import craft from "@/assets/engagement-craft.jpg";
+import campaignRaw from "@/assets/engagement-shabka-tray.jpg";
+import look2Raw from "@/assets/engagement-fan.jpg";
+import craftRaw from "@/assets/engagement-craft.jpg";
 
-export const Route = createFileRoute("/bridal")({
-  head: () => ({
-    meta: [
-      { title: "Engagement Supplies & Shabka Trays — Pearl & Lace Atelier" },
-      {
-        name: "description",
-        content:
-          "Handmade luxury engagement Shabka trays, pearl-rimmed mirrors, ostrich feather fans, and geode ring dishes, crafted to order in our atelier.",
-      },
-      {
-        property: "og:title",
-        content: "Engagement Supplies & Shabka Trays — Pearl & Lace Atelier",
-      },
-      {
-        property: "og:description",
-        content:
-          "Handmade luxury engagement Shabka trays, pearl mirrors and feather fans, made to order.",
-      },
-    ],
-  }),
-  component: EngagementPage,
-});
+const campaign: string = campaignRaw.src;
+const look2: string = look2Raw.src;
+const craft: string = craftRaw.src;
 
-function EngagementPage() {
-  const items = productsByCollection("bridal");
+export const metadata: Metadata = {
+  title: "Engagement Supplies & Shabka Trays",
+  description:
+    "Handmade luxury engagement Shabka trays, pearl-rimmed mirrors, ostrich feather fans, and geode ring dishes, crafted to order in our atelier.",
+  openGraph: {
+    title: "Engagement Supplies & Shabka Trays — Pearl & Lace Atelier",
+    description:
+      "Handmade luxury engagement Shabka trays, pearl mirrors and feather fans, made to order.",
+  },
+};
+
+export default function EngagementPage() {
+  const items = productsByCollection("engagement");
 
   return (
     <div>
@@ -104,7 +97,7 @@ function EngagementPage() {
             exclusively for your date.
           </p>
           <Link
-            to="/atelier"
+            href="/atelier"
             className="mt-8 border border-pearl/80 bg-mocha/30 backdrop-blur-sm px-8 py-3 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-pearl transition-colors hover:bg-pearl hover:text-mocha"
           >
             Commission your tray

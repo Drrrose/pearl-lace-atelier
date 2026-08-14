@@ -1,3 +1,5 @@
+"use client";
+
 import { X, Minus, Plus } from "lucide-react";
 
 import { formatPrice } from "@/lib/catalog";

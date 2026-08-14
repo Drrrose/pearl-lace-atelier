@@ -1,4 +1,6 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Link from "next/link";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import { useState } from "react";
 
@@ -33,16 +35,15 @@ export function Header() {
           {nav.slice(0, 2).map((item) => (
             <Link
               key={item.to}
-              to={item.to}
+              href={item.to}
               className="eyebrow transition-colors hover:text-mocha"
-              activeProps={{ className: "eyebrow text-mocha" }}
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <Link to="/" className="flex flex-col items-center leading-none">
+        <Link href="/" className="flex flex-col items-center leading-none">
           <span className="font-serif text-xl tracking-[0.22em] text-foreground sm:text-2xl">
             PEARL &amp; LACE
           </span>
@@ -54,9 +55,8 @@ export function Header() {
             {nav.slice(2).map((item) => (
               <Link
                 key={item.to}
-                to={item.to}
+                href={item.to}
                 className="eyebrow transition-colors hover:text-mocha"
-                activeProps={{ className: "eyebrow text-mocha" }}
               >
                 {item.label}
               </Link>
@@ -89,7 +89,7 @@ export function Header() {
             {nav.map((item) => (
               <Link
                 key={item.to}
-                to={item.to}
+                href={item.to}
                 onClick={() => setMobileOpen(false)}
                 className="font-serif text-3xl text-foreground"
               >

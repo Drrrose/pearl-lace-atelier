@@ -1,21 +1,26 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import Link from "next/link";
 
 import { ProductCard } from "@/components/site/ProductCard";
 import { collections, products } from "@/lib/catalog";
-import hero from "@/assets/hero-editorial.jpg";
-import craft from "@/assets/engagement-craft.jpg";
-import atelierHands from "@/assets/engagement-craft.jpg";
-import campaign from "@/assets/engagement-shabka-tray.jpg";
-import lookBouquet from "@/assets/beaded-bouquet.jpg";
-import lookBag from "@/assets/beaded-bag.jpg";
-import lookMirror from "@/assets/engagement-mirror.jpg";
-import lookFan from "@/assets/engagement-fan.jpg";
+import heroRaw from "@/assets/hero-editorial.jpg";
+import craftRaw from "@/assets/engagement-craft.jpg";
+import atelierHandsRaw from "@/assets/engagement-craft.jpg";
+import campaignRaw from "@/assets/engagement-shabka-tray.jpg";
+import lookBouquetRaw from "@/assets/beaded-bouquet.jpg";
+import lookBagRaw from "@/assets/beaded-bag.jpg";
+import lookMirrorRaw from "@/assets/engagement-mirror.jpg";
+import lookFanRaw from "@/assets/engagement-fan.jpg";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+const hero: string = heroRaw.src;
+const craft: string = craftRaw.src;
+const atelierHands: string = atelierHandsRaw.src;
+const campaign: string = campaignRaw.src;
+const lookBouquet: string = lookBouquetRaw.src;
+const lookBag: string = lookBagRaw.src;
+const lookMirror: string = lookMirrorRaw.src;
+const lookFan: string = lookFanRaw.src;
 
-function Index() {
+export default function HomePage() {
   const featured = products.slice(0, 6);
 
   return (
@@ -39,13 +44,13 @@ function Index() {
           </p>
           <div className="rise-in mt-10 flex flex-wrap items-center justify-center gap-4">
             <Link
-              to="/shop"
+              href="/shop"
               className="bg-pearl px-9 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-mocha transition-opacity hover:opacity-90 shadow-lg"
             >
               Shop all collections
             </Link>
             <Link
-              to="/bridal"
+              href="/bridal"
               className="border border-pearl/80 bg-mocha/30 backdrop-blur-sm px-9 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-pearl transition-colors hover:bg-pearl hover:text-mocha"
             >
               Engagement &amp; Trays
@@ -66,8 +71,7 @@ function Index() {
           {(Object.keys(collections) as Array<keyof typeof collections>).map((key) => (
             <Link
               key={key}
-              to="/collections/$collection"
-              params={{ collection: key }}
+              href={`/collections/${key}`}
               className="group relative block overflow-hidden rounded-sm"
             >
               <img
@@ -111,7 +115,7 @@ function Index() {
             Every creation is crafted slowly in small numbers, made to stay with you long after the
             celebration.
           </p>
-          <Link to="/atelier" className="eyebrow mt-8 inline-block hover:text-foreground">
+          <Link href="/atelier" className="eyebrow mt-8 inline-block hover:text-foreground">
             Inside the atelier →
           </Link>
         </div>
@@ -129,7 +133,7 @@ function Index() {
           ))}
         </div>
         <div className="mt-14 text-center">
-          <Link to="/shop" className="eyebrow hover:text-foreground">
+          <Link href="/shop" className="eyebrow hover:text-foreground">
             View all atelier pieces
           </Link>
         </div>
@@ -150,7 +154,7 @@ function Index() {
             Made for your special day, and kept for a lifetime
           </h2>
           <Link
-            to="/bridal"
+            href="/bridal"
             className="mt-10 border border-pearl/80 bg-mocha/40 backdrop-blur-sm px-9 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-pearl transition-colors hover:bg-pearl hover:text-mocha"
           >
             Discover engagement supplies &amp; trays
@@ -197,7 +201,7 @@ function Index() {
           ))}
         </div>
         <div className="mt-10 text-center">
-          <Link to="/lookbook" className="eyebrow hover:text-foreground">
+          <Link href="/lookbook" className="eyebrow hover:text-foreground">
             See the full atelier lookbook
           </Link>
         </div>
