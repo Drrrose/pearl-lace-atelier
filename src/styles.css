@@ -161,6 +161,27 @@
   }
 }
 
+html[lang="ar"] body,
+html[lang="ar"] .font-sans {
+  font-family: "Cairo", var(--font-sans);
+  letter-spacing: 0;
+}
+
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] h4,
+html[lang="ar"] blockquote,
+html[lang="ar"] .font-serif {
+  font-family: "Amiri", var(--font-serif);
+  letter-spacing: 0;
+}
+
+html[lang="ar"] .eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 @utility eyebrow {
   font-family: var(--font-sans);
   font-size: 0.6875rem;

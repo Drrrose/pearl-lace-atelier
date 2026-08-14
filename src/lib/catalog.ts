@@ -9,6 +9,8 @@ import productHeroRaw from "@/assets/hero-editorial.jpg";
 import productGarterRaw from "@/assets/product-garter.jpg";
 import productChemiseRaw from "@/assets/product-chemise.jpg";
 
+import type { Locale } from "@/i18n";
+
 const productMirror: string = productMirrorRaw.src;
 const productFan: string = productFanRaw.src;
 const productShabka: string = productShabkaRaw.src;
@@ -34,25 +36,87 @@ export type Product = {
   details: string[];
   materials: string;
   atelierNote: string;
+  ar: {
+    title: string;
+    tagline: string;
+    description: string;
+    details: string[];
+    materials: string;
+    atelierNote: string;
+  };
 };
 
-export const collections: Record<
-  Collection,
-  { title: string; subtitle: string; image: string; description: string }
-> = {
+export type LocalizedProduct = Omit<Product, "ar">;
+
+export type CollectionMeta = {
+  title: string;
+  subtitle: string;
+  image: string;
+  description: string;
+  ar: {
+    title: string;
+    subtitle: string;
+    description: string;
+  };
+};
+
+export type LocalizedCollection = Omit<CollectionMeta, "ar">;
+
+export function localizeProduct(product: Product, locale: Locale): LocalizedProduct {
+  if (locale === "ar") {
+    const { ar, ...rest } = product;
+    return { ...rest, ...ar };
+  }
+  const { ar: _ar, ...rest } = product;
+  return rest;
+}
+
+export function localizeCollection(meta: CollectionMeta, locale: Locale): LocalizedCollection {
+  if (locale === "ar") {
+    const { ar, ...rest } = meta;
+    return { ...rest, ...ar };
+  }
+  const { ar: _ar, ...rest } = meta;
+  return rest;
+}
+
+export function localizeCollections(
+  map: Record<Collection, CollectionMeta>,
+  locale: Locale,
+): Record<Collection, LocalizedCollection> {
+  const out = {} as Record<Collection, LocalizedCollection>;
+  for (const key of Object.keys(map) as Collection[]) {
+    out[key] = localizeCollection(map[key], locale);
+  }
+  return out;
+}
+
+export const collections: Record<Collection, CollectionMeta> = {
   engagement: {
     title: "Engagement & Shabka Trays",
     subtitle: "Custom mirror trays, pearls & bows",
     image: productShabka,
     description:
       "Handcrafted engagement ring presentation trays (Shabka trays), mirror bases framed with freshwater pearls, preserved champagne flower wreaths, 3D silk butterflies, and gold engraved calligraphy.",
+    ar: {
+      title: "الخطوبة وصواني الشبكة",
+      subtitle: "صواني مرايا مخصصة، لآلئ وشرائط",
+      description:
+        "صواني عرض خواتم الخطوبة المصنوعة يدويًا (صواني الشبكة)، قواعد مرايا مؤطرة بلآلئ المياه العذبة، أكاليل زهور شمبانيا محفوظة، فراشات حريرية ثلاثية الأبعاد، وحروف ذهبية محفورة.",
+    },
   },
   bouquets: {
-    title: "Beaded Flower Bouquets (بوكيهات الورد)",
+    title: "Beaded Flower Bouquets",
     subtitle: "Everlasting pearl & crystal floral art",
     image: productBouquet,
     description:
       "Artisanal bridal and engagement floral bouquets woven entirely from freshwater pearls, Swarovski crystals, and gilded gold wire work. Everlasting keepsakes that never fade.",
+    ar: {
+      title: "باقات الورد المطرزة (بوكيهات الورد)",
+      subtitle: "فن زهري خالد من اللؤلؤ والكريستال",
+      description:
+        "باقات زفاف وخطوبة حرفية منسوجة بالكامل من لآلئ المياه العذبة وكريستالات سواروفسكي وأسلاك الذهب المطلية. مقتنيات خالدة لا تذبل أبدًا.",
+    },
   },
   bags: {
     title: "Beaded Bags & Clutches",
@@ -60,6 +124,12 @@ export const collections: Record<
     image: productBag,
     description:
       "Haute couture evening handbags and clutches meticulously hand-beaded with freshwater pearls, iridescent seed beads, and structured gold top handles.",
+    ar: {
+      title: "الحقائب والحقائب اليدوية المطرزة",
+      subtitle: "حقائب لؤلؤية وحقائب كريستالية مسائية",
+      description:
+        "حقائب مسائية وحقائب يدوية راقية مطرزة بدقة بآلئ المياه العذبة وحبيبات متلألئة مع مقابض علوية ذهبية أنيقة.",
+    },
   },
   accessories: {
     title: "Beaded Accessories & Jewelry",
@@ -67,6 +137,12 @@ export const collections: Record<
     image: productMirror,
     description:
       "Plush ostrich feather fans with crystal butterfly brooches, hand-wired pearl combs, headpieces, and cascading gold wire earrings.",
+    ar: {
+      title: "الإكسسوارات والمجوهرات المطرزة",
+      subtitle: "عصابات لؤلؤية، أمشاط ومراوح",
+      description:
+        "مراوح من ريش النعام الفاخر مع بروش فراشة كريستالي، أمشاط لؤلؤية مطرزة يدويًا، عصابات، وأقراط متدلية من الأسلاك الذهبية.",
+    },
   },
   lingerie: {
     title: "Luxury Homeware & Silk Lingerie",
@@ -74,6 +150,12 @@ export const collections: Record<
     image: productFan,
     description:
       "Heavy washed silk chemises trimmed with French Chantilly lace alongside bespoke handcrafted pearl homeware accents and keepsake boxes.",
+    ar: {
+      title: "مستلزمات المنزل الفاخرة وملابس الحرير",
+      subtitle: "فساتين نوم حريرية، دانتيل وديكورات لؤلؤية",
+      description:
+        "فساتين نوم من الحرير المغسول الثقيل مزينة بالدانتيل الفرنسي الشانتيلي، إلى جانب لمسات منزلية لؤلؤية يدوية وصناديق مقتنيات.",
+    },
   },
 };
 
@@ -97,10 +179,24 @@ export const products: Product[] = [
     materials:
       "Beveled mirror glass, freshwater pearls, preserved baby's breath, silk satin ribbon",
     atelierNote: "Each Shabka tray is customized with your names and engagement date.",
+    ar: {
+      title: "صينية شبكة خطوبة من اللؤلؤ بتصميم مخصص",
+      tagline: "صينية مرآة للعرض مع إكليل لؤلؤ وقوس شريط حريري",
+      description:
+        "صينية عرض خاتم خطوبة فاخرة (صينية شبكة) تتميز بقرص مرآة محفور بالذهب محاط بصفوف من لآلئ المياه العذبة، وإكليل زهور شمبانيا مجفف، وفراشات ثلاثية الأبعاد رقيقة، وقوس حريري كريمي فاخر.",
+      details: [
+        "صينية مرآة دائرية بقطر 38 سم",
+        "حدود لؤلؤية ثلاثية الصفوف",
+        "قوس شريط حريري كريمي وفراشات ثلاثية الأبعاد",
+        "حفر أسماء وتاريخ الخطوبة حسب الطلب",
+      ],
+      materials: "زجاج مرآة مشطوف، لآلئ مياه عذبة، زهور محفوظة، شريط حريري ساتان",
+      atelierNote: "تُخصص كل صينية شبكة بأسماء وتاريخ خطوبتكم.",
+    },
   },
   {
     handle: "seraphine-beaded-flower-bouquet",
-    title: "Séraphine Beaded Pearl Floral Bouquet (بوكيه ورد لؤلؤ)",
+    title: "Séraphine Beaded Pearl Floral Bouquet",
     collection: "bouquets",
     price: 650,
     image: productBouquet,
@@ -116,6 +212,20 @@ export const products: Product[] = [
     ],
     materials: "Freshwater pearls, Swarovski crystals, gold wire, blush silk satin ribbon",
     atelierNote: "Approximately 60 hours of painstaking hand wirework per bouquet.",
+    ar: {
+      title: "باقة سيرافين الوردية المطرزة (بوكيه ورد لؤلؤ)",
+      tagline: "باقة ورد خالدة مطرزة يدويًا بآلئ المياه العذبة والكريستال",
+      description:
+        "باقة زهور فاخرة مصنوعة بالكامل يدويًا من لآلئ المياه العذبة وبتلات كريستال سواروفسكي وزهور أسلاك الذهب المطلية، تكتمل بشريط حريري وردي فاخر. مقتنى خالد للخطوبة والزفاف.",
+      details: [
+        "طول 35 سم وامتداد زهري 28 سم",
+        "أكثر من 5,000 لؤلؤة وبلورة كريستال",
+        "سيقان أسلاك ذهبية ملفوفة بشريط حريري وردي",
+        "صندوق مقتنيات مخملي فاخر",
+      ],
+      materials: "لآلئ مياه عذبة، كريستال سواروفسكي، أسلاك ذهبية، شريط حريري وردي",
+      atelierNote: "ما يقارب 60 ساعة من عمل الأسلاك اليدوي الدقيق لكل باقة.",
+    },
   },
   {
     handle: "aurelia-pearl-handbag",
@@ -135,6 +245,20 @@ export const products: Product[] = [
     ],
     materials: "Freshwater pearls, glass crystal seed beads, silk satin, gold-plated hardware",
     atelierNote: "Hand-strung and woven panel by panel in our atelier.",
+    ar: {
+      title: "حقيبة أوريليا الملكية باللؤلؤ والكريستال",
+      tagline: "حقيبة لؤلؤية منسوجة بمقبض علوي ذهبي مطرز",
+      description:
+        "حقيبة مسائية فاخرة منسوجة يدويًا من عناقيد لآلئ المياه العذبة وقطرات اللؤلؤ وحبيبات الكريستال، بمقبض علوي ذهبي مقوس وإغلاق ذهبي مخفي.",
+      details: [
+        "24 × 16 × 8 سم",
+        "مقبض علوي ذهبي مطرز",
+        "بطانة حرير ساتان مع جيب داخلي",
+        "شرابات لؤلؤية متدلية",
+      ],
+      materials: "لآلئ مياه عذبة، حبيبات كريستال زجاجية، حرير ساتان، إكسسوارات ذهبية مطلي",
+      atelierNote: "تُخيط وتُنسج لوحة بلوحة في أتيليهنا.",
+    },
   },
   {
     handle: "royal-pearl-engagement-mirror",
@@ -154,6 +278,20 @@ export const products: Product[] = [
     ],
     materials: "Freshwater pearls, porcelain florals, 24k gold leaf, optic glass mirror",
     atelierNote: "Over 24 hours of precision hand-beading and gilding.",
+    ar: {
+      title: "مرآة الخطوبة الملكية باللؤلؤ والذهب",
+      tagline: "مرآة مؤطرة باللؤلؤ مع ورود خزفية ثلاثية الأبعاد وحروف ذهبية",
+      description:
+        "مرآة خطوبة يدوية مزينة بإطار مزدوج من لآلئ المياه العذبة الأصيلة وورود خزفية بيضاء ثلاثية الأبعاد ولمسات من ورق الذهب وحروف ذهبية دقيقة. تُقدَّم على مخمل فاخر ناعم.",
+      details: [
+        "طول 32 سم ولوحة مرآة 16 سم",
+        "لآلئ مياه عذبة وزهور خزفية مرصعة يدويًا",
+        "حروف ذهبية مخصصة",
+        "تُقدَّم في علبة مخملية مبطنة بالحرير",
+      ],
+      materials: "لآلئ مياه عذبة، زهور خزفية، ورق ذهب 24 قيراط، مرآة زجاجية بصرية",
+      atelierNote: "أكثر من 24 ساعة من التطريز والتذهيب الدقيق.",
+    },
   },
   {
     handle: "celestial-geode-ring-tray",
@@ -174,6 +312,20 @@ export const products: Product[] = [
     materials:
       "Lapis lazuli, clear quartz geode, liquid gold leaf, freshwater pearls, optic mirror",
     atelierNote: "Natural geode crystals are hand-curated and set in gold leaf.",
+    ar: {
+      title: "صينية خواتم الهلال من الكوارتز اللازوردي واللؤلؤ",
+      tagline: "صينية خواتم هلالية من الجيود اللازوردي مع صحن لؤلؤي",
+      description:
+        "صينية خواتم خطوبة هلالية مذهلة مصنوعة من اللازورد الخام وبلورات الكوارتز الأبيض، بلمسات من ورق الذهب السائل 24 قيراط وصحن حلزوني مرصع باللؤلؤ.",
+      details: [
+        "تصميم جيود هلالي بطول 35 سم",
+        "حواف مذهبة بورق ذهب 24 قيراط",
+        "صحن صدفة حقيقي بآلئ المياه العذبة",
+        "ترصيع مرآة بحروف ذهبية مخصصة",
+      ],
+      materials: "لازورد، جيود كوارتز شفاف، ورق ذهب سائل، لآلئ مياه عذبة، مرآة بصرية",
+      atelierNote: "تُنتقى بلورات الجيود الطبيعية وتُثبت في ورق الذهب يدويًا.",
+    },
   },
   {
     handle: "seraphina-ostrich-feather-fan",
@@ -193,6 +345,20 @@ export const products: Product[] = [
     ],
     materials: "Natural white ostrich feathers, Swarovski crystals, freshwater pearls, silk wrap",
     atelierNote: "Feathers are selected for maximum volume and soft movement.",
+    ar: {
+      title: "مروحة سيرافينا بريش النعام للخطوبة",
+      tagline: "ريش نعام أبيض مع بروش فراشة كريستالي وشرابات",
+      description:
+        "مروحة زفاف وخطوبة فاخرة مكونة من طبقات ريش النعام الأبيض الناعم، مع فراشة كريستال سواروفسكي ولؤلؤ في المنتصف وشرابات رينستون متدلية.",
+      details: [
+        "امتداد ريش 45 سم",
+        "بروش فراشة من كريستال سواروفسكي واللؤلؤ",
+        "شرابات كريستالية متدلية",
+        "مقبض ملفوف بشريط حريري فاخر",
+      ],
+      materials: "ريش نعام أبيض طبيعي، كريستال سواروفسكي، لآلئ مياه عذبة، تغليف حريري",
+      atelierNote: "تُنتقى الريشات لتحقيق أقصى امتلاء وحركة ناعمة.",
+    },
   },
   {
     handle: "perle-bridal-comb",
@@ -212,6 +378,20 @@ export const products: Product[] = [
     ],
     materials: "Freshwater pearls, glass seed beads, gold-plated brass",
     atelierNote: "Each comb is wired in a single sitting so the spray stays balanced.",
+    ar: {
+      title: "مشط الشعر باللؤلؤ والكريستال",
+      tagline: "عناقيد لؤلؤية على نحاس مذهّب",
+      description:
+        "رشة غير متماثلة وناعمة من اللؤلؤ وحبيبات الخرز، مثبتة يدويًا على مشط نحاسي مذهّب. يرتديه بشكل جميل في مؤخرة الرقبة أو فوق كعكة منخفضة.",
+      details: [
+        "عرض 9 سم",
+        "مشط نحاسي مطلي بالذهب",
+        "عناقيد لؤلؤ مطرزة يدويًا",
+        "يُقدَّم في كيس حريري",
+      ],
+      materials: "لآلئ مياه عذبة، حبيبات زجاجية، نحاس مطلي بالذهب",
+      atelierNote: "يُثبت كل مشط في جلسة واحدة ليبقى الرش متوازنًا.",
+    },
   },
   {
     handle: "seraphine-silk-chemise",
@@ -226,6 +406,20 @@ export const products: Product[] = [
     details: ["Bias-cut, mid-thigh length", "Adjustable silk straps", "Sizes XS–XL", "Hand wash"],
     materials: "19mm washed silk, French Chantilly lace",
     atelierNote: "Each panel is cut singly to keep the bias true.",
+    ar: {
+      title: "فستان نوم سيرافين الحريري بالدانتيل",
+      tagline: "حرير مقصوص بشكل مائل، دانتيل فرنسي",
+      description:
+        "مقصوص بزاوية مائلة من الحرير المغسول الثقيل ليلامس الجسم بلطف بدل التصاقه، مع دانتيل فرنسي عند الصدر والحاشية وأشرطة حريرية قابلة للتعديل.",
+      details: [
+        "قصّ مائل يصل إلى منتصف الفخذ",
+        "أشرطة حريرية قابلة للتعديل",
+        "مقاسات XS–XL",
+        "غسيل يدوي",
+      ],
+      materials: "حرير مغسول 19مم، دانتيل شانتيلي فرنسي",
+      atelierNote: "تُقص كل لوحة على حدة للحفاظ على دقة القص المائل.",
+    },
   },
   {
     handle: "amelie-silk-garter",
@@ -240,6 +434,15 @@ export const products: Product[] = [
     details: ["One size, stretch silk band", "Hand-tied satin bow", "Single freshwater pearl"],
     materials: "Washed silk, Chantilly lace, satin ribbon",
     atelierNote: "Sewn entirely by hand so the lace never puckers.",
+    ar: {
+      title: "رباط الساق الحريري أميلي بالدانتيل",
+      tagline: "حرير وردي مع دانتيل شانتيلي",
+      description:
+        "حرير وردي مجمّع بحاشية من الدانتيل الشانتيلي، بقوس ساتان معقود يدويًا ولؤلؤة واحدة. شيء هادئ يمكن الاحتفاظ به.",
+      details: ["مقاس واحد بشريط حريري مطاطي", "قوس ساتان معقود يدويًا", "لؤلؤة مياه عذبة واحدة"],
+      materials: "حرير مغسول، دانتيل شانتيلي، شريط ساتان",
+      atelierNote: "يُخيط بالكامل يدويًا حتى لا يتجعد الدانتيل أبدًا.",
+    },
   },
 ];
 

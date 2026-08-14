@@ -1,10 +1,21 @@
+"use client";
+
 import Link from "next/link";
+import { useParams } from "next/navigation";
 
-import { formatPrice, type Product } from "@/lib/catalog";
+import { formatPrice, type LocalizedProduct } from "@/lib/catalog";
+import type { Locale } from "@/i18n";
 
-export function ProductCard({ product }: { product: Product }) {
+export function ProductCard({ product }: { product: LocalizedProduct }) {
+  const params = useParams<{ locale: string }>();
+  const lang = (params?.locale as Locale) ?? "en";
+
   return (
-    <Link href={`/shop/${product.handle}`} className="group block" aria-label={product.title}>
+    <Link
+      href={`/${lang}/shop/${product.handle}`}
+      className="group block"
+      aria-label={product.title}
+    >
       <div className="overflow-hidden bg-pearl">
         <img
           src={product.image}

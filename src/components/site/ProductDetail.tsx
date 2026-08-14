@@ -1,17 +1,25 @@
 "use client";
 
 import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useState } from "react";
 
 import { ProductCard } from "@/components/site/ProductCard";
-import { formatPrice, products, type Product } from "@/lib/catalog";
+import { formatPrice, localizeProduct, products, type LocalizedProduct } from "@/lib/catalog";
 import { useCart } from "@/stores/cartStore";
+import { getDictionary, type Locale } from "@/i18n";
 
-export function ProductDetail({ product }: { product: Product }) {
+export function ProductDetail({ product }: { product: LocalizedProduct }) {
   const add = useCart((s) => s.add);
   const [active, setActive] = useState(0);
+  const params = useParams<{ locale: string }>();
+  const lang = (params?.locale as Locale) ?? "en";
+  const t = getDictionary(lang);
 
-  const related = products.filter((p) => p.handle !== product.handle).slice(0, 3);
+  const related = products
+    .filter((p) => p.handle !== product.handle)
+    .slice(0, 3)
+    .map((p) => localizeProduct(p, lang));
 
   return (
     <div>
@@ -31,7 +39,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   key={src}
                   type="button"
                   onClick={() => setActive(i)}
-                  aria-label={`View image ${i + 1}`}
+                  aria-label={t.product.viewImage(i)}
                   className={`h-24 w-20 overflow-hidden border transition-colors ${
                     active === i ? "border-rose" : "border-transparent"
                   }`}
@@ -49,8 +57,8 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
 
         <div className="lg:pt-10">
-          <Link href="/shop" className="eyebrow hover:text-foreground">
-            ← All pieces
+          <Link href={`/${lang}/shop`} className="eyebrow hover:text-foreground">
+            ← {t.product.back}
           </Link>
           <h1 className="mt-6 text-4xl leading-[1.1] sm:text-5xl">{product.title}</h1>
           <p className="mt-3 text-sm italic text-muted-foreground">{product.tagline}</p>
@@ -72,14 +80,14 @@ export function ProductDetail({ product }: { product: Product }) {
             }
             className="mt-10 w-full bg-primary py-4 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Add to bag
+            {t.product.addToBag}
           </button>
 
           <div className="hairline mt-12" />
 
           <div className="mt-8 space-y-8">
             <div>
-              <p className="eyebrow">Details</p>
+              <p className="eyebrow">{t.product.details}</p>
               <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
                 {product.details.map((d) => (
                   <li key={d}>{d}</li>
@@ -87,11 +95,11 @@ export function ProductDetail({ product }: { product: Product }) {
               </ul>
             </div>
             <div>
-              <p className="eyebrow">Materials</p>
+              <p className="eyebrow">{t.product.materials}</p>
               <p className="mt-4 text-sm text-muted-foreground">{product.materials}</p>
             </div>
             <div>
-              <p className="eyebrow">From the atelier</p>
+              <p className="eyebrow">{t.product.fromAtelier}</p>
               <p className="mt-4 font-serif text-xl leading-snug">{product.atelierNote}</p>
             </div>
           </div>
@@ -99,7 +107,7 @@ export function ProductDetail({ product }: { product: Product }) {
       </div>
 
       <section className="mx-auto mt-28 max-w-[1400px] px-5 sm:px-8">
-        <p className="eyebrow">You may also love</p>
+        <p className="eyebrow">{t.product.youMayAlsoLove}</p>
         <div className="mt-8 grid gap-x-6 gap-y-12 sm:grid-cols-3">
           {related.map((p) => (
             <ProductCard key={p.handle} product={p} />
