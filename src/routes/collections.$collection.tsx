@@ -36,11 +36,7 @@ function CollectionPage() {
   return (
     <div>
       <section className="relative h-[62vh] min-h-[420px] w-full overflow-hidden">
-        <img
-          src={meta.image}
-          alt={meta.title}
-          className="h-full w-full object-cover img-veil"
-        />
+        <img src={meta.image} alt={meta.title} className="h-full w-full object-cover img-veil" />
         <div className="absolute inset-0 bg-mocha/25" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-pearl">
           <p className="eyebrow text-pearl/80">{meta.subtitle}</p>

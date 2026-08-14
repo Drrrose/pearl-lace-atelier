@@ -1,22 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
-import atelierHands from "@/assets/atelier-hands.jpg";
-import craft from "@/assets/craft-pearls.jpg";
-import bridalDetail from "@/assets/category-bridal.jpg";
+import atelierHands from "@/assets/engagement-craft.jpg";
+import craft from "@/assets/engagement-mirror.jpg";
+import bridalDetail from "@/assets/engagement-shabka-tray.jpg";
 
 export const Route = createFileRoute("/atelier")({
   head: () => ({
     meta: [
-      { title: "The Atelier — Pearl & Lace Atelier" },
+      { title: "The Engagement Atelier — Pearl & Lace Atelier" },
       {
         name: "description",
         content:
-          "Inside a small handmade atelier: pearls threaded on silk, tulle cut by hand, lace set stitch by stitch, in limited numbers.",
+          "Inside our engagement atelier: freshwater pearls set on gold filigree, custom mirror plate calligraphy, ostrich feather arrangement & bespoke Shabka trays.",
       },
-      { property: "og:title", content: "The Atelier — Pearl & Lace Atelier" },
+      { property: "og:title", content: "The Engagement Atelier — Pearl & Lace Atelier" },
       {
         property: "og:description",
-        content: "Inside a small handmade atelier of beadwork, bridal and silk.",
+        content:
+          "Inside our bespoke engagement atelier of pearl hand mirrors, Shabka trays and feather fans.",
       },
     ],
   }),
@@ -27,17 +28,17 @@ const steps = [
   {
     n: "I",
     title: "Sourcing",
-    body: "Freshwater pearls are chosen by lustre, not by size. Silk arrives undyed; tulle comes from a single French mill.",
+    body: "Grade-A freshwater pearls are selected for perfection of lustre. Optic mirror plates are hand-beveled, and natural ostrich feathers are hand-sorted for fullness.",
   },
   {
     n: "II",
-    title: "Beading",
-    body: "Every bead is set on silk thread by hand. A cathedral veil takes upwards of forty hours across several days.",
+    title: "Crafting & Beading",
+    body: "Every single pearl is set by hand with gold filigree wires. Custom gold calligraphy script is engraved onto mirror plates and sealed with liquid 24k gold leaf.",
   },
   {
     n: "III",
-    title: "Finishing",
-    body: "Edges are turned by hand, seams pressed cold, and each piece rests a day before it is wrapped in tissue and silk.",
+    title: "Personalization",
+    body: "Preserved champagne floral wreaths, silk satin ribbon bows, and engraved couple names are assembled into a royal Shabka tray or heirloom mirror.",
   },
 ];
 
@@ -47,39 +48,39 @@ function AtelierPage() {
       <section className="relative h-[74vh] min-h-[460px] w-full overflow-hidden">
         <img
           src={atelierHands}
-          alt="Artisan hand-beading ivory tulle"
+          alt="Artisan hand-crafting luxury engagement supplies"
           className="h-full w-full object-cover img-veil"
         />
         <div className="absolute inset-0 bg-mocha/25" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-pearl">
-          <p className="eyebrow text-pearl/80">Since the first veil</p>
-          <h1 className="mt-6 max-w-3xl text-5xl leading-[1.04] sm:text-7xl">
-            Slowly, and entirely by hand
+          <p className="eyebrow text-pearl/90">Bespoke Royal Craftsmanship</p>
+          <h1 className="mt-6 max-w-3xl text-5xl leading-[1.04] sm:text-7xl font-serif">
+            Slowly, &amp; entirely by hand
           </h1>
         </div>
       </section>
 
       <section className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
         <p className="font-serif text-2xl leading-relaxed sm:text-3xl">
-          “We make a small number of things, and we make them properly. Nothing leaves the atelier
-          that we would not keep ourselves.”
+          “We craft a small number of engagement heirlooms each month. Every mirror, tray, and
+          feather fan is made with the reverence your engagement deserves.”
         </p>
-        <p className="eyebrow mt-8">The founder</p>
+        <p className="eyebrow mt-8">The Master Artisan</p>
       </section>
 
       <section className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="grid gap-3 md:grid-cols-2">
           <img
             src={craft}
-            alt="Pearls threaded on silk"
+            alt="Royal Pearl & Gold Engagement Mirror"
             loading="lazy"
-            className="h-full w-full object-cover img-veil"
+            className="h-full w-full object-cover img-veil rounded-sm shadow-md"
           />
           <img
             src={bridalDetail}
-            alt="Embroidered veil detail"
+            alt="Bespoke Shabka Pearl Engagement Tray"
             loading="lazy"
-            className="h-full w-full object-cover img-veil"
+            className="h-full w-full object-cover img-veil rounded-sm shadow-md"
           />
         </div>
       </section>
@@ -97,18 +98,19 @@ function AtelierPage() {
       </section>
 
       <section className="bg-pearl py-24 text-center">
-        <p className="eyebrow">Commissions</p>
+        <p className="eyebrow">Engagement Commissions</p>
         <h2 className="mx-auto mt-5 max-w-2xl px-6 text-4xl leading-tight sm:text-5xl">
-          Have something made for you
+          Have your engagement tray custom created
         </h2>
         <p className="mx-auto mt-6 max-w-md px-6 text-sm leading-relaxed text-muted-foreground">
-          Bespoke veils, heirloom re-beading and made-to-measure silk. Written enquiries welcome.
+          Custom gold calligraphy script, personalized couple names, customized flower colors, and
+          bespoke mirror tray sizes.
         </p>
         <Link
           to="/shop"
-          className="mt-10 inline-block bg-primary px-10 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-primary-foreground transition-opacity hover:opacity-90"
+          className="mt-10 inline-block bg-primary px-10 py-4 font-sans text-[0.6875rem] uppercase tracking-[0.28em] text-primary-foreground transition-opacity hover:opacity-90 shadow-md"
         >
-          Explore the collection
+          Explore engagement collection
         </Link>
       </section>
     </div>

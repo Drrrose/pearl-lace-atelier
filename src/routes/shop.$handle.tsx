@@ -14,7 +14,10 @@ export const Route = createFileRoute("/shop/$handle")({
   head: ({ loaderData }) => {
     if (!loaderData) {
       return {
-        meta: [{ title: "Piece unavailable — Pearl & Lace Atelier" }, { name: "robots", content: "noindex" }],
+        meta: [
+          { title: "Piece unavailable — Pearl & Lace Atelier" },
+          { name: "robots", content: "noindex" },
+        ],
       };
     }
     const { product } = loaderData;
@@ -80,7 +83,9 @@ function ProductPage() {
           <p className="mt-3 text-sm italic text-muted-foreground">{product.tagline}</p>
           <p className="mt-6 font-serif text-2xl">{formatPrice(product.price)}</p>
 
-          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+          <p className="mt-8 text-sm leading-relaxed text-muted-foreground">
+            {product.description}
+          </p>
 
           <button
             type="button"

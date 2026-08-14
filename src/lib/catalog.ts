@@ -1,14 +1,13 @@
-import productVeil from "@/assets/product-veil.jpg";
-import productComb from "@/assets/product-hair-comb.jpg";
-import productClutch from "@/assets/product-clutch.jpg";
-import productEarrings from "@/assets/product-earrings.jpg";
-import productGarter from "@/assets/product-garter.jpg";
-import productChemise from "@/assets/product-chemise.jpg";
-import categoryBeaded from "@/assets/category-beaded.jpg";
-import categoryBridal from "@/assets/category-bridal.jpg";
-import categoryLingerie from "@/assets/category-lingerie.jpg";
+import productMirror from "@/assets/engagement-mirror.jpg";
+import productFan from "@/assets/engagement-fan.jpg";
+import productShabka from "@/assets/engagement-shabka-tray.jpg";
+import productGeode from "@/assets/engagement-geode-tray.jpg";
+import productBouquet from "@/assets/beaded-bouquet.jpg";
+import productBag from "@/assets/beaded-bag.jpg";
+import productCraft from "@/assets/engagement-craft.jpg";
+import productHero from "@/assets/hero-editorial.jpg";
 
-export type Collection = "beaded" | "bridal" | "lingerie";
+export type Collection = "engagement" | "bouquets" | "bags" | "accessories" | "lingerie";
 
 export type Product = {
   handle: string;
@@ -28,56 +27,167 @@ export const collections: Record<
   Collection,
   { title: string; subtitle: string; image: string; description: string }
 > = {
-  beaded: {
-    title: "Beaded Accessories",
-    subtitle: "Hand-threaded pearl & crystal",
-    image: categoryBeaded,
+  engagement: {
+    title: "Engagement & Shabka Trays",
+    subtitle: "Custom mirror trays, pearls & bows",
+    image: productShabka,
     description:
-      "Each piece is strung bead by bead on silk thread — freshwater pearls, hand-cut crystal and gilded findings, finished in our atelier.",
+      "Handcrafted engagement ring presentation trays (Shabka trays), mirror bases framed with freshwater pearls, preserved champagne flower wreaths, 3D silk butterflies, and gold engraved calligraphy.",
   },
-  bridal: {
-    title: "Bridal & Wedding",
-    subtitle: "Veils, combs & heirlooms",
-    image: categoryBridal,
+  bouquets: {
+    title: "Beaded Flower Bouquets (بوكيهات الورد)",
+    subtitle: "Everlasting pearl & crystal floral art",
+    image: productBouquet,
     description:
-      "Veils cut from French tulle, combs set with pearl clusters, keepsakes made to be worn once and kept forever.",
+      "Artisanal bridal and engagement floral bouquets woven entirely from freshwater pearls, Swarovski crystals, and gilded gold wire work. Everlasting keepsakes that never fade.",
+  },
+  bags: {
+    title: "Beaded Bags & Clutches",
+    subtitle: "Freshwater pearl purses & crystal clutches",
+    image: productBag,
+    description:
+      "Haute couture evening handbags and clutches meticulously hand-beaded with freshwater pearls, iridescent seed beads, and structured gold top handles.",
+  },
+  accessories: {
+    title: "Beaded Accessories & Jewelry",
+    subtitle: "Pearl headpieces, combs & fans",
+    image: productMirror,
+    description:
+      "Plush ostrich feather fans with crystal butterfly brooches, hand-wired pearl combs, headpieces, and cascading gold wire earrings.",
   },
   lingerie: {
-    title: "Luxury Lingerie",
-    subtitle: "Silk, Chantilly lace & satin",
-    image: categoryLingerie,
+    title: "Luxury Homeware & Silk Lingerie",
+    subtitle: "Washed silk chemises, lace & pearl decor",
+    image: productFan,
     description:
-      "Cut from washed silk and trimmed in Chantilly lace, sewn slowly in small runs, designed to feel like a second skin.",
+      "Heavy washed silk chemises trimmed with French Chantilly lace alongside bespoke handcrafted pearl homeware accents and keepsake boxes.",
   },
 };
 
 export const products: Product[] = [
   {
-    handle: "celeste-cathedral-veil",
-    title: "Céleste Cathedral Veil",
-    collection: "bridal",
-    price: 890,
-    image: productVeil,
-    gallery: [productVeil, categoryBridal],
-    tagline: "Pearl-scattered French tulle, cathedral length",
+    handle: "bespoke-shabka-engagement-tray",
+    title: "Bespoke Shabka Pearl Engagement Tray",
+    collection: "engagement",
+    price: 490,
+    image: productShabka,
+    gallery: [productShabka, productMirror],
+    tagline: "Mirror presentation tray with pearl wreath & silk satin bow",
     description:
-      "Three metres of the finest ivory French tulle, its edge hand-scattered with freshwater pearls that catch the light as you move. Weighted to fall softly, never stiffly.",
+      "An opulent engagement ring presentation tray (Shabka tray) featuring a gold-engraved mirror disc wrapped in freshwater pearl rows, dried champagne floral wreath, delicate 3D butterflies, and a luscious cream silk bow.",
     details: [
-      "Cathedral length, 300cm drop",
-      "Hand-sewn pearl edging",
-      "Silk-covered comb attachment",
-      "Made to order in 3–4 weeks",
+      "38cm diameter round mirror tray",
+      "Triple row freshwater pearl border",
+      "Cream silk satin bow & 3D butterflies",
+      "Custom names and engagement date engraving",
     ],
-    materials: "Ivory French tulle, freshwater pearls, silk thread",
-    atelierNote: "Approximately 42 hours of hand-beading per veil.",
+    materials:
+      "Beveled mirror glass, freshwater pearls, preserved baby's breath, silk satin ribbon",
+    atelierNote: "Each Shabka tray is customized with your names and engagement date.",
   },
   {
-    handle: "perle-hair-comb",
-    title: "Perle Bridal Comb",
-    collection: "bridal",
+    handle: "seraphine-beaded-flower-bouquet",
+    title: "Séraphine Beaded Pearl Floral Bouquet (بوكيه ورد لؤلؤ)",
+    collection: "bouquets",
+    price: 650,
+    image: productBouquet,
+    gallery: [productBouquet, productMirror],
+    tagline: "Everlasting hand-beaded rose bouquet with freshwater pearls & crystals",
+    description:
+      "An exquisite luxury floral bouquet handcrafted entirely from freshwater pearls, Swarovski crystal petals, and gilded gold wire flowers, finished with a luscious blush silk ribbon. An everlasting heirloom for engagements and weddings.",
+    details: [
+      "35cm length, 28cm floral span",
+      "Over 5,000 freshwater pearls & crystals",
+      "Gilded gold wire stems with blush silk satin wrap",
+      "Custom luxury keepsake velvet box presentation",
+    ],
+    materials: "Freshwater pearls, Swarovski crystals, gold wire, blush silk satin ribbon",
+    atelierNote: "Approximately 60 hours of painstaking hand wirework per bouquet.",
+  },
+  {
+    handle: "aurelia-pearl-handbag",
+    title: "Aurélia Royal Pearl & Crystal Handbag",
+    collection: "bags",
+    price: 580,
+    image: productBag,
+    gallery: [productBag, productCraft],
+    tagline: "Woven pearl handbag with structured gold beaded top handle",
+    description:
+      "A showstopping luxury evening handbag hand-woven from clustered freshwater pearls, teardrop pearl drops, and crystal seed beads, featuring a structured gold-beaded arch handle and concealed gold clasp.",
+    details: [
+      "24 × 16 × 8cm",
+      "Structured gold-beaded top handle",
+      "Silk satin lining with interior pocket",
+      "Hand-set pearl drop tassels",
+    ],
+    materials: "Freshwater pearls, glass crystal seed beads, silk satin, gold-plated hardware",
+    atelierNote: "Hand-strung and woven panel by panel in our atelier.",
+  },
+  {
+    handle: "royal-pearl-engagement-mirror",
+    title: "Royal Pearl & Gold Engagement Mirror",
+    collection: "engagement",
+    price: 380,
+    image: productMirror,
+    gallery: [productMirror, productShabka],
+    tagline: "Pearl-rimmed mirror with 3D porcelain roses & gold calligraphy",
+    description:
+      "An artisan handheld engagement mirror adorned with a double rim of genuine freshwater pearls, 3D porcelain white roses, gold leaf accents, and fine gold calligraphy. Presented on soft plush velvet.",
+    details: [
+      "32cm length, 16cm mirror plate",
+      "Hand-set freshwater pearls & porcelain flowers",
+      "Custom gold calligraphy inscription",
+      "Presented in an atelier silk-lined velvet box",
+    ],
+    materials: "Freshwater pearls, porcelain florals, 24k gold leaf, optic glass mirror",
+    atelierNote: "Over 24 hours of precision hand-beading and gilding.",
+  },
+  {
+    handle: "celestial-geode-ring-tray",
+    title: "Celestial Lapis Quartz & Pearl Ring Tray",
+    collection: "engagement",
+    price: 520,
+    image: productGeode,
+    gallery: [productGeode, productShabka],
+    tagline: "Lapis geode crescent moon tray with pearl scallop ring dish",
+    description:
+      "A showstopping crescent moon engagement ring tray crafted with raw lapis lazuli and white quartz geode crystals, finished with 24k liquid gold leaf gilding and a pearl-encrusted seashell ring dish.",
+    details: [
+      "35cm crescent moon geode layout",
+      "Liquid 24k gold foil edge trim",
+      "Real scallop shell ring dish with freshwater pearls",
+      "Custom gold calligraphy mirror inlay",
+    ],
+    materials:
+      "Lapis lazuli, clear quartz geode, liquid gold leaf, freshwater pearls, optic mirror",
+    atelierNote: "Natural geode crystals are hand-curated and set in gold leaf.",
+  },
+  {
+    handle: "seraphina-ostrich-feather-fan",
+    title: "Séraphine Ostrich Feather Engagement Fan",
+    collection: "accessories",
+    price: 340,
+    image: productFan,
+    gallery: [productFan, productMirror],
+    tagline: "White ostrich feathers with crystal butterfly brooch & tassels",
+    description:
+      "A luxury wedding & engagement feather fan layered with soft white ostrich feathers, featuring a hand-beaded Swarovski crystal & pearl butterfly center with dangling rhinestone tassel streamers.",
+    details: [
+      "45cm feather span",
+      "Swarovski crystal & pearl butterfly brooch",
+      "Cascading crystal tassel streamers",
+      "Plush silk ribbon wrapped handle",
+    ],
+    materials: "Natural white ostrich feathers, Swarovski crystals, freshwater pearls, silk wrap",
+    atelierNote: "Feathers are selected for maximum volume and soft movement.",
+  },
+  {
+    handle: "perle-bridal-comb",
+    title: "Perle Pearl & Crystal Hair Comb",
+    collection: "accessories",
     price: 245,
-    image: productComb,
-    gallery: [productComb, categoryBridal],
+    image: productHero,
+    gallery: [productHero, productMirror],
     tagline: "Clustered pearls on gilded brass",
     description:
       "A softly asymmetric spray of pearls and seed beads, wired by hand onto a gilded brass comb. Wears beautifully at the nape or above a low chignon.",
@@ -91,62 +201,15 @@ export const products: Product[] = [
     atelierNote: "Each comb is wired in a single sitting so the spray stays balanced.",
   },
   {
-    handle: "lune-beaded-clutch",
-    title: "Lune Beaded Clutch",
-    collection: "beaded",
-    price: 520,
-    image: productClutch,
-    gallery: [productClutch, categoryBeaded],
-    tagline: "Fully hand-beaded evening clutch",
-    description:
-      "A rounded frame clutch covered entirely in pearls and iridescent seed beads, lined in blush silk with a slender detachable chain.",
-    details: [
-      "20 × 12cm",
-      "Blush silk lining",
-      "Detachable gilded chain",
-      "Concealed clasp closure",
-    ],
-    materials: "Glass pearls, seed beads, silk satin lining",
-    atelierNote: "Over 4,000 beads set by hand on each clutch.",
-  },
-  {
-    handle: "aurore-pearl-drops",
-    title: "Aurore Pearl Drops",
-    collection: "beaded",
-    price: 185,
-    image: productEarrings,
-    gallery: [productEarrings, categoryBeaded],
-    tagline: "Cascading pearl and crystal earrings",
-    description:
-      "Clustered freshwater pearls and hand-cut crystal fall from a fine gold wire, finishing in a single elongated pearl drop. Weightless to wear.",
-    details: ["6cm drop", "14k gold-filled wires", "Hand-wired clusters", "Sold as a pair"],
-    materials: "Freshwater pearls, cut crystal, 14k gold-filled wire",
-    atelierNote: "Pearls are matched by hand for lustre before wiring.",
-  },
-  {
-    handle: "amelie-silk-garter",
-    title: "Amélie Silk Garter",
-    collection: "bridal",
-    price: 95,
-    image: productGarter,
-    gallery: [productGarter, categoryLingerie],
-    tagline: "Blush silk with Chantilly lace",
-    description:
-      "Gathered blush silk edged in Chantilly lace, finished with a hand-tied satin bow and a single pearl. A quiet, keepable something.",
-    details: ["One size, stretch silk band", "Hand-tied satin bow", "Single freshwater pearl"],
-    materials: "Washed silk, Chantilly lace, satin ribbon",
-    atelierNote: "Sewn entirely by hand so the lace never puckers.",
-  },
-  {
     handle: "seraphine-silk-chemise",
-    title: "Séraphine Silk Chemise",
+    title: "Séraphine Silk & Lace Chemise",
     collection: "lingerie",
     price: 340,
-    image: productChemise,
-    gallery: [productChemise, categoryLingerie],
-    tagline: "Bias-cut silk, French lace trim",
+    image: productCraft,
+    gallery: [productCraft, productHero],
+    tagline: "Bias-cut silk, French Chantilly lace trim",
     description:
-      "Cut on the bias from heavy washed silk so it skims rather than clings, with French lace at the bust and hem and adjustable silk straps.",
+      "Cut on the bias from heavy washed silk so it skims rather than clings, with French Chantilly lace at the bust and hem and adjustable silk straps.",
     details: ["Bias-cut, mid-thigh length", "Adjustable silk straps", "Sizes XS–XL", "Hand wash"],
     materials: "19mm washed silk, French Chantilly lace",
     atelierNote: "Each panel is cut singly to keep the bias true.",

@@ -29,8 +29,8 @@ function ShopPage() {
         <p className="eyebrow">The collection</p>
         <h1 className="mt-5 text-4xl leading-[1.1] sm:text-6xl">Every piece, made by hand</h1>
         <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-          Beads threaded on silk, tulle cut by hand, lace set without a single machine stitch. Pieces
-          are made to order in small numbers so nothing is ever hurried.
+          Beads threaded on silk, tulle cut by hand, lace set without a single machine stitch.
+          Pieces are made to order in small numbers so nothing is ever hurried.
         </p>
       </div>
 

@@ -6,7 +6,7 @@ import { cartCount, useCart } from "@/stores/cartStore";
 
 const nav = [
   { to: "/shop", label: "Shop" },
-  { to: "/bridal", label: "Bridal" },
+  { to: "/bridal", label: "Engagement" },
   { to: "/lookbook", label: "Lookbook" },
   { to: "/atelier", label: "Atelier" },
 ];

@@ -15,7 +15,6 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CartDrawer } from "@/components/site/CartDrawer";
 
-
 function NotFoundComponent() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -81,17 +80,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pearl & Lace Atelier — Handmade Bridal, Beadwork & Silk" },
+      { title: "Pearl & Lace Atelier — Handcrafted Luxury Engagement Supplies & Shabka Trays" },
       {
         name: "description",
         content:
-          "A small atelier of hand-beaded accessories, bridal veils and luxury silk lingerie, made slowly in limited numbers.",
+          "A small atelier of handcrafted luxury engagement supplies, Shabka trays, pearl mirrors, and ostrich feather fans, made slowly in limited numbers.",
       },
       { name: "author", content: "Pearl & Lace Atelier" },
-      { property: "og:title", content: "Pearl & Lace Atelier — Handmade Bridal, Beadwork & Silk" },
+      {
+        property: "og:title",
+        content: "Pearl & Lace Atelier — Handcrafted Luxury Engagement Supplies & Shabka Trays",
+      },
       {
         property: "og:description",
-        content: "Hand-beaded accessories, bridal heirlooms and silk lingerie, made to order.",
+        content:
+          "Luxury engagement Shabka trays, hand-beaded pearl mirrors, ostrich feather fans, and geode ring dishes, made to order.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -144,4 +147,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

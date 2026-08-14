@@ -8,8 +8,9 @@ export function Footer() {
           <p className="font-serif text-2xl tracking-[0.18em]">PEARL &amp; LACE</p>
           <p className="eyebrow mt-1 text-[0.5rem] tracking-[0.42em]">ATELIER</p>
           <p className="mt-6 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            A small atelier of hand-beaded accessories, bridal heirlooms and silk lingerie. Every
-            piece is made slowly, by hand, in limited numbers.
+            A small atelier of handcrafted luxury engagement supplies, Shabka trays, beaded flower
+            bouquets (بوكيهات الورد), pearl purses, accessories and silk heirlooms. Every piece is
+            crafted slowly, by hand, in limited numbers.
           </p>
         </div>
         <div>
@@ -22,7 +23,7 @@ export function Footer() {
             </li>
             <li>
               <Link to="/bridal" className="transition-colors hover:text-foreground">
-                Bridal
+                Engagement
               </Link>
             </li>
             <li>
