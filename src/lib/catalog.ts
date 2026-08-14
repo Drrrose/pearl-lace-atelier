@@ -6,6 +6,8 @@ import productBouquetRaw from "@/assets/beaded-bouquet.jpg";
 import productBagRaw from "@/assets/beaded-bag.jpg";
 import productCraftRaw from "@/assets/engagement-craft.jpg";
 import productHeroRaw from "@/assets/hero-editorial.jpg";
+import productGarterRaw from "@/assets/product-garter.jpg";
+import productChemiseRaw from "@/assets/product-chemise.jpg";
 
 const productMirror: string = productMirrorRaw.src;
 const productFan: string = productFanRaw.src;
@@ -15,6 +17,8 @@ const productBouquet: string = productBouquetRaw.src;
 const productBag: string = productBagRaw.src;
 const productCraft: string = productCraftRaw.src;
 const productHero: string = productHeroRaw.src;
+const productGarter: string = productGarterRaw.src;
+const productChemise: string = productChemiseRaw.src;
 
 export type Collection = "engagement" | "bouquets" | "bags" | "accessories" | "lingerie";
 
@@ -214,14 +218,28 @@ export const products: Product[] = [
     title: "Séraphine Silk & Lace Chemise",
     collection: "lingerie",
     price: 340,
-    image: productCraft,
-    gallery: [productCraft, productHero],
+    image: productChemise,
+    gallery: [productChemise, productGarter],
     tagline: "Bias-cut silk, French Chantilly lace trim",
     description:
       "Cut on the bias from heavy washed silk so it skims rather than clings, with French Chantilly lace at the bust and hem and adjustable silk straps.",
     details: ["Bias-cut, mid-thigh length", "Adjustable silk straps", "Sizes XS–XL", "Hand wash"],
     materials: "19mm washed silk, French Chantilly lace",
     atelierNote: "Each panel is cut singly to keep the bias true.",
+  },
+  {
+    handle: "amelie-silk-garter",
+    title: "Amélie Silk Lace Garter",
+    collection: "lingerie",
+    price: 95,
+    image: productGarter,
+    gallery: [productGarter, productChemise],
+    tagline: "Blush silk with Chantilly lace",
+    description:
+      "Gathered blush silk edged in Chantilly lace, finished with a hand-tied satin bow and a single freshwater pearl. A quiet, keepable something.",
+    details: ["One size, stretch silk band", "Hand-tied satin bow", "Single freshwater pearl"],
+    materials: "Washed silk, Chantilly lace, satin ribbon",
+    atelierNote: "Sewn entirely by hand so the lace never puckers.",
   },
 ];
 

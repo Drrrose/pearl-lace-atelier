@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { ProductCard } from "@/components/site/ProductCard";
-import { collections, products } from "@/lib/catalog";
+import { collections, productsByCollection } from "@/lib/catalog";
 import heroRaw from "@/assets/hero-editorial.jpg";
 import craftRaw from "@/assets/engagement-craft.jpg";
 import atelierHandsRaw from "@/assets/engagement-craft.jpg";
@@ -21,7 +21,13 @@ const lookMirror: string = lookMirrorRaw.src;
 const lookFan: string = lookFanRaw.src;
 
 export default function HomePage() {
-  const featured = products.slice(0, 6);
+  const featured = [
+    ...productsByCollection("engagement").slice(0, 2),
+    ...productsByCollection("bouquets").slice(0, 1),
+    ...productsByCollection("bags").slice(0, 1),
+    ...productsByCollection("accessories").slice(0, 1),
+    ...productsByCollection("lingerie").slice(0, 1),
+  ];
 
   return (
     <div>
